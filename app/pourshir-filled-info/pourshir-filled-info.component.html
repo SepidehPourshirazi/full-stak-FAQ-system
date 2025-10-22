@@ -1,0 +1,21 @@
+<!-- src/app/pourshir-filled-info/pourshir-filled-info.component.html -->
+<div *ngIf="formData">
+  <h2>Filled Information</h2>
+  <div>
+    <h3>Personal Information</h3>
+    <p>First Name: {{ formData.personalInfo.firstName }}</p>
+    <p>Last Name: {{ formData.personalInfo.lastName }}</p>
+    <p>Birth Date: {{ formData.personalInfo.birthDate }}</p>
+  </div>
+  <div>
+    <h3>Contact Information</h3>
+    <p>Email: {{ formData.contactInfo.email }}</p>
+    <p>Contact Number: {{ formData.contactInfo.contactNumber }}</p>
+  </div>
+  <div>
+    <h3>College Information</h3>
+    <p>Campus: {{ formData.collegeInfo.campus }}</p>
+    <p>Department: {{ formData.collegeInfo.department }}</p>
+  </div>
+  <button (click)="goBack()">Back</button>
+</div>

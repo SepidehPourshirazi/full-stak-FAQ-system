@@ -1,0 +1,23 @@
+/* src/app/pourshir-admission-form/pourshir-admission-form.component.css */
+mat-form-field {
+  width: 100%;
+}
+
+fieldset {
+  margin: 10px 0;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+legend {
+  font-size: 1.2em;
+  font-weight: bold;
+}
+
+button {
+  margin-top: 20px;
+}
+.legend-container {
+  margin-bottom: 1rem; /* Adjust spacing between fieldsets */
+}

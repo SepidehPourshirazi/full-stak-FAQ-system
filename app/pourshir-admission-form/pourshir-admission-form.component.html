@@ -1,0 +1,162 @@
+<form [formGroup]="admissionForm" (ngSubmit)="onSubmit()">
+  <mat-grid-list cols="3" rowHeight="200px">
+    <mat-grid-tile colspan="1">
+      <fieldset>
+        <legend
+          [ngStyle]="{
+            textAlign: 'center',
+            fontWeight: 'bolder',
+            fontVariant: 'small-caps',
+            color: 'green'
+          }"
+        >
+          Personal Information
+        </legend>
+        <mat-grid-list cols="3" rowHeight="100px">
+          <mat-grid-tile>
+            <mat-form-field appearance="fill">
+              <mat-label>First Name*</mat-label>
+              <input matInput formControlName="firstName" />
+              <mat-error
+                *ngIf="
+                  firstName.invalid && (firstName.dirty || firstName.touched)
+                "
+              >
+                <span *ngIf="firstName.errors?.['required']"
+                  >First Name is required.</span
+                >
+              </mat-error>
+            </mat-form-field>
+          </mat-grid-tile>
+          <mat-grid-tile>
+            <mat-form-field appearance="fill">
+              <mat-label>Last Name*</mat-label>
+              <input matInput formControlName="lastName" />
+              <mat-error
+                *ngIf="lastName.invalid && (lastName.dirty || lastName.touched)"
+              >
+                <span *ngIf="lastName.errors?.['required']"
+                  >Last Name is required.</span
+                >
+              </mat-error>
+            </mat-form-field>
+          </mat-grid-tile>
+          <mat-grid-tile>
+            <mat-form-field appearance="fill">
+              <mat-label>Birth Date*</mat-label>
+              <input
+                matInput
+                [matDatepicker]="picker"
+                formControlName="birthDate"
+              />
+              <mat-datepicker-toggle
+                matSuffix
+                [for]="picker"
+              ></mat-datepicker-toggle>
+              <mat-datepicker #picker></mat-datepicker>
+              <mat-error
+                *ngIf="
+                  birthDate.invalid && (birthDate.dirty || birthDate.touched)
+                "
+              >
+                <span *ngIf="birthDate.errors?.['required']"
+                  >Birth Date is required.</span
+                >
+                <span *ngIf="birthDate.errors?.['invalidDate']"
+                  >Invalid Birth Date.</span
+                >
+                <span *ngIf="birthDate.errors?.['futureDate']"
+                  >Birth Date cannot be in the future.</span
+                >
+              </mat-error>
+            </mat-form-field>
+          </mat-grid-tile>
+        </mat-grid-list>
+      </fieldset>
+    </mat-grid-tile>
+    <mat-grid-tile>
+      <fieldset>
+        <legend
+          [ngStyle]="{
+            textAlign: 'center',
+            fontWeight: 'bolder',
+            fontVariant: 'small-caps',
+            color: 'green'
+          }"
+        >
+          Contact Information
+        </legend>
+        <mat-grid-list cols="3" rowHeight="200px">
+          <mat-grid-tile>
+            <mat-form-field appearance="fill">
+              <mat-label>Email*</mat-label>
+              <input matInput formControlName="email" />
+              <mat-error
+                *ngIf="email.invalid && (email.dirty || email.touched)"
+              >
+                <span *ngIf="email.errors?.['required']"
+                  >Email is required.</span
+                >
+                <span *ngIf="email.errors?.['invalidEmail']"
+                  >Invalid email format.</span
+                >
+              </mat-error>
+            </mat-form-field>
+          </mat-grid-tile>
+          <mat-grid-tile>
+            <mat-form-field appearance="fill">
+              <mat-label>Contact Number</mat-label>
+              <input matInput formControlName="contactNumber" />
+            </mat-form-field>
+          </mat-grid-tile>
+        </mat-grid-list>
+      </fieldset>
+    </mat-grid-tile>
+    <mat-grid-tile>
+      <fieldset>
+        <legend>College Information</legend>
+        <mat-grid-list cols="2" rowHeight="fit">
+          <mat-grid-tile>
+            <mat-radio-group formControlName="campus">
+              <mat-label>Select a Campus</mat-label>
+              <mat-radio-button value="Davis">Davis</mat-radio-button>
+              <mat-radio-button value="Trafalgar">Trafalgar</mat-radio-button>
+              <mat-radio-button value="HMC">HMC</mat-radio-button>
+            </mat-radio-group>
+          </mat-grid-tile>
+          <mat-grid-tile>
+            <mat-form-field appearance="fill">
+              <mat-label>Select Department*</mat-label>
+              <mat-select formControlName="department">
+                <mat-option
+                  *ngFor="let department of departmentList"
+                  [value]="department"
+                  >{{ department }}</mat-option
+                >
+              </mat-select>
+              <mat-error
+                *ngIf="
+                  department.invalid && (department.dirty || department.touched)
+                "
+              >
+                <span *ngIf="department.errors?.['required']"
+                  >Department is required.</span
+                >
+              </mat-error>
+            </mat-form-field>
+          </mat-grid-tile>
+        </mat-grid-list>
+      </fieldset>
+    </mat-grid-tile>
+    <mat-grid-tile>
+      <button
+        mat-raised-button
+        color="primary"
+        type="submit"
+        [disabled]="admissionForm.invalid"
+      >
+        Submit
+      </button>
+    </mat-grid-tile>
+  </mat-grid-list>
+</form>
